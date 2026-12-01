@@ -1025,8 +1025,9 @@ class SessionService : Service() {
             linuxDriverId,
         )
         val bridge = com.droiddeck.launcher.core.DeviceSupport.vkBridge(this)
-        if (!bridge && !venus && SystemVulkanDriver.usesDefault(linuxDriverId)) {
+        if (SessionPrefs.systemDriverSteamPath(this)) {
             SystemVulkanDriver.addEnvironment(this, guest)
+            if (SessionPrefs.steamGpuCompositingChosen(this, SessionState.mode)) guest.add("DD_STEAM_GPU_COMPOSITING=1")
         }
         com.droiddeck.launcher.wayland.WaylandCompositor.nativeSetDisplayBufferDriver(
             !bridge && !venus && LinuxVulkanDriverManager(this).rendersToDisplayBuffers(linuxDriverId),
